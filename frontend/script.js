@@ -1,5 +1,4 @@
-
-const API_URL = "http://127.0.0.1:5000/api/tasks";
+const API_URL = "/api/tasks";
 
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task-title");
