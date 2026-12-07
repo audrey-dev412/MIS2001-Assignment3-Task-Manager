@@ -1,5 +1,5 @@
 
-name: Task Manager CI
+name: Task Manager CI/CD
 
 on:
   push:
@@ -10,8 +10,8 @@ on:
       - main
 
 jobs:
-  docker-build:
-    name: Validate and Build Docker Images
+  docker-build-and-deploy:
+    name: Build and Deploy Task Manager
     runs-on: ubuntu-latest
 
     steps:
@@ -23,3 +23,30 @@ jobs:
 
       - name: Build Docker images
         run: docker compose build
+
+      - name: Deploy application
+        run: docker compose up -d
+
+      - name: Test application endpoints
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:8080/api/tasks >/dev/null; then
+              echo "Backend API is responding."
+
+              curl -fsS http://localhost:8080/ >/dev/null
+              echo "Frontend is responding."
+
+              exit 0
+            fi
+
+            echo "Waiting for application to start..."
+            sleep 2
+          done
+
+          echo "Application failed to respond."
+          docker compose logs
+          exit 1
+
+      - name: Stop containers and clean up
+        if: always()
+        run: docker compose down -v
