@@ -1,0 +1,146 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #253047;
+    min-height: 100vh;
+    padding: 50px 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.subtitle {
+    color: #5478d4;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #7b8495;
+}
+
+.task-input form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #dce1ea;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#add-button {
+    background: #5478d4;
+    color: white;
+}
+
+#add-button:hover {
+    background: #3e62bd;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+#task-count {
+    color: #7b8495;
+    font-size: 13px;
+}
+
+#task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.task-title {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: #9ba3b1;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.complete-button {
+    background: #e8f3ec;
+    color: #318454;
+}
+
+.delete-button {
+    background: #fceaea;
+    color: #c34e4e;
+}
+
+#message {
+    color: #c34e4e;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 24px;
+    }
+
+    .task-input form {
+        flex-direction: column;
+    }
+}
